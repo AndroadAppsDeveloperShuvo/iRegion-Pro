@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Smartphone, 
   MoreVertical, 
@@ -11,8 +11,39 @@ import {
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(true);
   const [imgError, setImgError] = useState(false);
+  const autoCloseTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    autoCloseTimerRef.current = window.setTimeout(() => {
+      setIsProfileOpen(false);
+      autoCloseTimerRef.current = null;
+    }, 3000);
+
+    return () => {
+      if (autoCloseTimerRef.current !== null) {
+        window.clearTimeout(autoCloseTimerRef.current);
+        autoCloseTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  const handleOpenProfile = () => {
+    if (autoCloseTimerRef.current !== null) {
+      window.clearTimeout(autoCloseTimerRef.current);
+      autoCloseTimerRef.current = null;
+    }
+    setIsProfileOpen(true);
+  };
+
+  const handleCloseProfile = () => {
+    if (autoCloseTimerRef.current !== null) {
+      window.clearTimeout(autoCloseTimerRef.current);
+      autoCloseTimerRef.current = null;
+    }
+    setIsProfileOpen(false);
+  };
 
   const photoUrl = "https://i.ibb.co/hxSvj93k/1361-A89-D-C62-E-40-EB-B206-C0-EE3964-E92-B.jpg";
   const bioUrl = "https://androadappsdevelopershuvo.github.io/biodata.com/";
@@ -45,7 +76,7 @@ export const Navbar: React.FC = () => {
 
           {/* Right: Three Dots / Developer Profile Button */}
           <button
-            onClick={() => setIsProfileOpen(true)}
+            onClick={handleOpenProfile}
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer text-slate-700"
             title="ডেভেলপার প্রোফাইল"
             aria-label="Developer Profile"
@@ -72,7 +103,7 @@ export const Navbar: React.FC = () => {
       {isProfileOpen && (
         <div 
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs transition-opacity animate-in fade-in"
-          onClick={() => setIsProfileOpen(false)}
+          onClick={handleCloseProfile}
         >
           <div 
             className="relative w-full max-w-[340px] sm:max-w-sm bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 text-center space-y-2.5 max-h-[96vh] overflow-y-auto"
@@ -80,7 +111,7 @@ export const Navbar: React.FC = () => {
           >
             {/* Close Button */}
             <button
-              onClick={() => setIsProfileOpen(false)}
+              onClick={handleCloseProfile}
               className="absolute top-3 right-3 p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
               title="Close"
             >
