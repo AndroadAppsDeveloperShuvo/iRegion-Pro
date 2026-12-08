@@ -1,16 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { AddressGenerator } from './components/AddressGenerator';
+import { ServicesQuickBar, ServicesSection, ServiceTab } from './components/ServicesShowcase';
 
 export default function App() {
+  const [activeModalService, setActiveModalService] = useState<ServiceTab | null>(null);
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans selection:bg-[#0066FF] selection:text-white">
       {/* Clean Navbar */}
       <Navbar />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-xl w-full mx-auto px-3 sm:px-4 py-5 md:py-6">
+      <main className="flex-1 max-w-xl w-full mx-auto px-3 sm:px-4 py-4 md:py-6">
+        <ServicesQuickBar onSelectService={(service) => setActiveModalService(service)} />
         <AddressGenerator />
+        <ServicesSection
+          activeModalService={activeModalService}
+          onOpenModal={(service) => setActiveModalService(service)}
+        />
       </main>
 
       {/* Clean Light Footer */}
